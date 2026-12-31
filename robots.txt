@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gabdullinaak-beep.github.io/UNDR-STOREE/sitemap.xml
+Sitemap: https://gabdullinaak-beep.github.io/undr-store-site/sitemap.xml
