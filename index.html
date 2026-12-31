@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDR® — BOLD STREETWEAR // AKTAU</title> 
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            signal: '#E50914',
+          },
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: { none: '0px' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg-page: #EBEBEB;
+      --bg-surface: #F5F5F5;
+      --bg-card: #FFFFFF;
+      --bg-invert: #0A0A0A;
+      --text-main: #0A0A0A;
+      --text-muted: #5C5C5C;
+      --text-invert: #FFFFFF;
+      --border-hair: #141414;
+      --border-soft: rgba(20, 20, 20, 0.2);
+      --shadow-hard: 6px 6px 0px #0A0A0A;
+      --scrim: rgba(10, 10, 10, 0.72);
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #080808;
+      --bg-surface: #111111;
+      --bg-card: #161616;
+      --bg-invert: #F5F5F5;
+      --text-main: #F5F5F5;
+      --text-muted: #A3A3A3;
+      --text-invert: #080808;
+      --border-hair: #F5F5F5;
+      --border-soft: rgba(245, 245, 245, 0.24);
+      --shadow-hard: 6px 6px 0px #E50914;
+      --scrim: rgba(0, 0, 0, 0.85);
+      color-scheme: dark;
+    }
+
+    * {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .bg-page { background-color: var(--bg-page); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-card { background-color: var(--bg-card); }
+    .bg-invert { background-color: var(--bg-invert); color: var(--text-invert); }
+    .text-main { color: var(--text-main); }
+    .text-muted { color: var(--text-muted); }
+    .border-hair { border-color: var(--border-hair); }
+    .scrim-bg { background-color: var(--scrim); }
+
+    .hair-b { border-bottom: 1px solid var(--border-hair); }
+    .hair-t { border-top: 1px solid var(--border-hair); }
+    .hair-r { border-right: 1px solid var(--border-hair); }
+    .hair-l { border-left: 1px solid var(--border-hair); }
+    .hair-box { border: 1px solid var(--border-hair); }
+
+    .crimson-overlay {
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.82) 0%, rgba(138, 4, 10, 0.92) 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .stamp-tilt {
+      transform: rotate(-13deg);
+      box-shadow: 4px 4px 0px rgba(229, 9, 20, 0.35);
+    }
+
+    .card-zoom {
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .product-card:hover .card-zoom {
+      transform: scale(1.04);
+    }
+
+    #log-hover-box {
+      position: fixed;
+      width: 112px;
+      height: 126px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-hair);
+      box-shadow: var(--shadow-hard);
+      pointer-events: none;
+      z-index: 95;
+      display: none;
+      padding: 6px;
+      transform: translate(-15%, -68%) rotate(-5deg);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: #E50914; }
+  </style>
+</head>
+<body class="antialiased selection:bg-signal selection:text-white">
+
+  <!-- Hover preview for LOG UPDATES -->
+  <div id="log-hover-box"></div>
+
+  <!-- Toast notification -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[300] opacity-0 pointer-events-none transition-all duration-200 border border-hair bg-invert px-4 py-2 font-display text-xs uppercase tracking-widest"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-sm hair-b">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleNavDrawer()" aria-label="Menu" class="w-10 h-7 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal flex flex-col items-center justify-center gap-[3px] transition-colors">
+          <span class="w-4 h-[1.5px] bg-current"></span>
+          <span class="w-4 h-[1.5px] bg-current"></span>
+        </button>
+
+        <a href="#home" class="flex items-center gap-2">
+          <div class="w-8 h-8 border border-hair bg-[#0A0A0A] overflow-hidden flex items-center justify-center">
+            <img
+              id="brand-logo-header"
+              src="WhatsApp Image 2026-12-31 at 00.00.11.jpeg"
+              alt="UNDR® Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg viewBox="0 0 420 420" class="w-7 h-7 hidden">
+              <circle cx="210" cy="210" r="196" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="8" />
+              <path d="M70 236 L124 176 L156 176 L114 218 L162 218 L204 176 L232 176 L174 236 Z" fill="#E50914" />
+              <path d="M192 236 L222 176 L246 176 L264 206 L296 152 L302 204 L344 176 L364 176 L284 236 L266 266 L244 212 L214 236 Z" fill="#E50914" />
+              <polygon points="74,254 358,254 346,269 62,269" fill="#E50914" />
+              <circle cx="366" cy="164" r="18" fill="none" stroke="#E50914" stroke-width="6" />
+              <text x="366" y="172" text-anchor="middle" fill="#E50914" font-family="Oswald, sans-serif" font-size="22" font-weight="700">R</text>
+            </svg>
+          </div>
+          <span class="font-display text-xl tracking-tight uppercase">UNDR<span class="text-signal">®</span></span>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 font-display text-xs uppercase tracking-[0.18em]">
+        <a href="#drop-feature" data-i18n="navDrop" class="hover:text-signal transition-colors">DROP_04</a>
+        <a href="#shop" data-i18n="navShop" class="hover:text-signal transition-colors">КАТАЛОГ</a>
+        <a href="#log-updates" data-i18n="navLog" class="hover:text-signal transition-colors">LOG</a>
+        <a href="#delivery" data-i18n="navDelivery" class="hover:text-signal transition-colors">ДОСТАВКА</a>
+        <button onclick="openSizeGuideModal()" data-i18n="navSizes" class="hover:text-signal transition-colors uppercase">[ РАЗМЕРЫ ]</button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" class="font-display text-[11px] uppercase tracking-wider px-2.5 py-1 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+          [ LIGHT / DARK ]
+        </button>
+
+        <button onclick="openAssetModal()" class="admin-only hidden font-display text-[11px] uppercase tracking-wider px-2.5 py-1 border border-signal bg-signal text-white hover:bg-invert transition-colors">
+          [ <span data-i18n="origPhotosBtn">ОРИГ. ФОТО</span> ]
+        </button>
+
+        <button onclick="openCartDrawer()" class="font-display text-[11px] uppercase tracking-wider px-2.5 py-1 border border-hair bg-invert transition-colors">
+          [ <span data-i18n="bagLabel">КОРЗИНА</span> <span id="header-cart-count">0</span> ]
+        </button>
+
+        <div class="flex border border-hair font-display text-[10px]">
+          <button id="lang-ru" onclick="setLanguage('ru')" class="px-2 py-1 bg-signal text-white font-bold">RU</button>
+          <button id="lang-en" onclick="setLanguage('en')" class="px-2 py-1 bg-card text-main font-bold">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NAV DRAWER ==================== -->
+  <div id="nav-drawer" class="fixed inset-0 z-[120] hidden scrim-bg">
+    <div class="w-full max-w-sm h-full bg-surface hair-r p-6 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between hair-b pb-4 mb-6">
+          <span class="font-display text-2xl uppercase">UNDR® // INDEX</span>
+          <button onclick="toggleNavDrawer()" class="font-display text-xs px-2.5 py-1 border border-hair bg-card text-main">[ X ]</button>
+        </div>
+        <nav class="flex flex-col gap-3 font-display text-4xl uppercase leading-none">
+          <a href="#home" onclick="toggleNavDrawer()" class="hover:text-signal">01. HOME</a>
+          <a href="#drop-feature" onclick="toggleNavDrawer()" class="hover:text-signal">02. DROP_04</a>
+          <a href="#shop" onclick="toggleNavDrawer()" class="hover:text-signal">03. CATALOG</a>
+          <a href="#log-updates" onclick="toggleNavDrawer()" class="hover:text-signal">04. LOG</a>
+          <a href="#delivery" onclick="toggleNavDrawer()" class="hover:text-signal">05. DELIVERY</a>
+          <button onclick="toggleNavDrawer(); openSizeGuideModal();" class="hover:text-signal text-left uppercase">06. SIZES</button>
+        </nav>
+        <div class="hair-t mt-6 pt-5 space-y-2 font-display text-xs uppercase tracking-[0.18em]">
+          <a href="https://instagram.com/undr.store_aktau12" target="_blank" rel="noopener noreferrer" class="block hover:text-signal">INSTAGRAM // @undr.store_aktau12 ↗</a>
+          <a href="https://tiktok.com/@undr.store_aktau" target="_blank" rel="noopener noreferrer" class="block hover:text-signal">TIKTOK // @undr.store_aktau ↗</a>
+          <a href="https://t.me/UNDRSTORE_AKTAU" target="_blank" rel="noopener noreferrer" class="block hover:text-signal">TELEGRAM // UNDRSTORE_AKTAU ↗</a>
+          <a href="https://wa.me/77085636505" target="_blank" rel="noopener noreferrer" class="block hover:text-signal">WHATSAPP 1 // +7 708 563 65 05 ↗</a>
+          <a href="https://wa.me/77752428240" target="_blank" rel="noopener noreferrer" class="block hover:text-signal">WHATSAPP 2 // +7 775 242 82 40 ↗</a>
+        </div>
+      </div>
+      <div class="hair-t pt-4 font-display text-xs uppercase tracking-widest text-muted">
+        AKTAU // 100% PURE COTTON
+      </div>
+    </div>
+  </div>
+
+  <main id="home">
+    <!-- ==================== 1. SPLIT EDITORIAL HERO ==================== -->
+    <section class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 hair-b min-h-[72vh]">
+      <div class="lg:col-span-6 bg-surface p-6 sm:p-10 md:p-14 flex flex-col justify-between lg:hair-r hair-b lg:border-b-0">
+        <div class="flex items-center justify-between font-display text-xs uppercase tracking-[0.2em] text-muted">
+          <span>UNDR® // AKTAU</span>
+          <span>100% COTTON • 0% POLYESTER</span>
+        </div>
+
+        <div class="my-10">
+          <p class="font-display uppercase text-[20vw] sm:text-[13vw] lg:text-[90px] leading-[0.84] tracking-tight">THE</p>
+          <h1 class="font-display uppercase text-[20vw] sm:text-[13vw] lg:text-[104px] leading-[0.84] tracking-tight text-signal">UNRULED</h1>
+          <p data-i18n="heroSubtitle" class="mt-6 text-sm text-muted max-w-md leading-relaxed">
+            7 проверенных позиций из чистого хлопка без полиэстера. Смелый силуэт UNDR® для Актау.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 hair-t pt-5">
+          <span class="font-display text-xs uppercase tracking-[0.18em] text-muted">8 000 ₸ — 10 000 ₸</span>
+          <a href="#shop" class="font-display text-xs uppercase tracking-[0.18em] px-4 py-2.5 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+            [ <span data-i18n="enterDrop">ENTER DROP</span> ]
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 relative bg-signal min-h-[400px] lg:min-h-full overflow-hidden flex flex-col justify-between p-6 sm:p-10">
+        <div class="crimson-overlay absolute inset-0"></div>
+
+        <div class="relative z-10 flex items-center justify-between font-display text-xs uppercase tracking-[0.2em] text-white">
+          <span>DROP_04 / AVAILABLE NOW</span>
+          <span>AKTAU</span>
+        </div>
+
+        <div class="relative z-10 my-auto py-6 flex items-center justify-center">
+          <div class="w-48 h-48 sm:w-64 sm:h-64 border border-white/80 bg-[#0A0A0A] p-2 flex items-center justify-center">
+            <img
+              id="brand-logo-hero"
+              src="WhatsApp Image 2026-12-31 at 00.00.11.jpeg"
+              alt="UNDR® Emblem"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg viewBox="0 0 420 420" class="w-full h-full hidden">
+              <circle cx="210" cy="210" r="196" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="6" />
+              <path d="M70 236 L124 176 L156 176 L114 218 L162 218 L204 176 L232 176 L174 236 Z" fill="#E50914" />
+              <path d="M192 236 L222 176 L246 176 L264 206 L296 152 L302 204 L344 176 L364 176 L284 236 L266 266 L244 212 L214 236 Z" fill="#E50914" />
+              <polygon points="74,254 358,254 346,269 62,269" fill="#E50914" />
+              <circle cx="366" cy="164" r="18" fill="none" stroke="#E50914" stroke-width="6" />
+              <text x="366" y="172" text-anchor="middle" fill="#E50914" font-family="Oswald, sans-serif" font-size="22" font-weight="700">R</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between text-white">
+          <span class="font-display text-xs uppercase tracking-[0.18em]">PURE COTTON // NO POLYESTER</span>
+          <button onclick="openAssetModal()" class="admin-only hidden font-display text-xs uppercase tracking-[0.18em] px-4 py-2 border border-white bg-[#0A0A0A] text-white hover:bg-white hover:text-[#0A0A0A] transition-colors">
+            [ <span data-i18n="heroUploadBtn">ЗАГРУЗИТЬ ОРИГ. ФОТО</span> ]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MANIFESTO + NO RULES STAMP ==================== -->
+    <section class="max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 py-14 md:py-20 hair-b">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6">
+          <p class="font-display uppercase text-4xl sm:text-6xl leading-[0.92]">
+            WE DON'T FOLLOW SEASONS.<br/>WE DROP
+            <span class="bg-invert px-2 inline-block mt-1">STATEMENTS.\</span>
+          </p>
+        </div>
+        <div class="lg:col-span-2 flex justify-center py-3">
+          <div class="stamp-tilt bg-invert font-display uppercase text-xl leading-none px-4 py-3 text-center select-none">
+            NO<br/>RULES
+          </div>
+        </div>
+        <div class="lg:col-span-4 lg:text-right">
+          <p class="font-display uppercase text-4xl sm:text-5xl leading-[0.94]">
+            BUILT FOR <span class="text-signal">STREETS.</span><br/>NOT RUNWAYS.
+          </p>
+          <button onclick="openSizeGuideModal()" class="mt-4 inline-block font-display text-xs uppercase tracking-widest px-3.5 py-2 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+            [ <span data-i18n="sizePageBtn">ВСЕ РАЗМЕРЫ</span> ]
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DROP_04 FEATURE SPLIT ==================== -->
+    <section id="drop-feature" class="max-w-[1440px] mx-auto hair-b">
+      <div class="bg-signal text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hair-b">
+        <div class="flex items-baseline gap-4">
+          <span class="font-display text-4xl sm:text-5xl leading-none">DROP_04</span>
+          <span class="font-display text-xs uppercase tracking-[0.2em]">VERIFIED ARCHIVE // AKTAU</span>
+        </div>
+        <span class="font-display text-xs uppercase tracking-[0.18em]">100% COTTON • 0% POLYESTER</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 bg-surface p-6 sm:p-10 lg:hair-r hair-b lg:border-b-0 flex items-center justify-center min-h-[340px]">
+          <div id="feature-media-slot" class="w-full max-w-sm aspect-square flex items-center justify-center"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-page p-6 sm:p-10 flex flex-col justify-between">
+          <div>
+            <p class="font-display text-xs uppercase tracking-[0.2em] text-signal mb-1">FEATURED ITEM</p>
+            <h2 class="font-display text-4xl sm:text-6xl uppercase leading-none mb-6">WINGS &amp; BAPE ARCHIVE</h2>
+
+            <table class="w-full hair-box bg-card text-xs font-display uppercase tracking-wider">
+              <tr class="hair-b">
+                <td class="p-3 hair-r text-muted w-2/5">FABRIC</td>
+                <td class="p-3">100% PURE COTTON</td>
+              </tr>
+              <tr class="hair-b">
+                <td class="p-3 hair-r text-muted">POLYESTER</td>
+                <td class="p-3 text-signal">0% (ZERO)</td>
+              </tr>
+              <tr class="hair-b">
+                <td class="p-3 hair-r text-muted">SIZE GUIDE</td>
+                <td class="p-3"><button onclick="openSizeGuideModal()" class="underline hover:text-signal">OPEN MEASUREMENTS ↗</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 hair-r text-muted">PRICES</td>
+                <td class="p-3">8 000 ₸ — 10 000 ₸</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button onclick="openProductModal(3)" class="font-display text-xs uppercase tracking-widest px-5 py-3 bg-signal text-white border border-signal hover:bg-invert transition-colors">
+              [ INSPECT WINGS 8 500 ₸ ]
+            </button>
+            <button onclick="openSizeGuideModal()" class="font-display text-xs uppercase tracking-widest px-5 py-3 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+              [ <span data-i18n="sizePageBtn">ВСЕ РАЗМЕРЫ</span> ]
+            </button>
+            <button onclick="openAssetModal()" class="admin-only hidden font-display text-xs uppercase tracking-widest px-5 py-3 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+              [ <span data-i18n="origPhotosBtn">ОРИГ. ФОТО</span> ]
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CATALOG (7 VERIFIED ITEMS) ==================== -->
+    <section id="shop" class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-14 md:py-20 hair-b">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 hair-b pb-5 mb-6">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.2em] text-signal">01 — 07 // VERIFIED</p>
+          <h2 data-i18n="catalogTitle" class="font-display text-5xl sm:text-7xl uppercase leading-none">КАТАЛОГ</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="catalog-count" class="font-display text-xs uppercase tracking-widest text-muted mr-2">7 ITEMS</span>
+          <button onclick="openSizeGuideModal()" class="font-display text-xs uppercase tracking-wider px-3 py-1.5 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+            [ <span data-i18n="sizePageBtn">ВСЕ РАЗМЕРЫ</span> ]
+          </button>
+          <button onclick="openAssetModal()" class="admin-only hidden font-display text-xs uppercase tracking-wider px-3 py-1.5 border border-signal bg-signal text-white hover:bg-invert transition-colors">
+            [ <span data-i18n="origPhotosBtn">ОРИГ. ФОТО</span> ]
+          </button>
+          <select id="sort-select" onchange="currentSort = this.value; renderCatalog();" class="border border-hair bg-card text-main px-3 py-1.5 font-display text-xs uppercase outline-none">
+            <option value="default" data-i18n="sortDefault">SORT: DEFAULT</option>
+            <option value="asc" data-i18n="sortAsc">PRICE: LOW → HIGH</option>
+            <option value="desc" data-i18n="sortDesc">PRICE: HIGH → LOW</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Строка поиска по названию -->
+      <div class="mb-4 flex items-center gap-2 max-w-md">
+        <div class="relative flex-1">
+          <input
+            id="catalog-search"
+            type="search"
+            oninput="searchQuery = this.value; renderCatalog();"
+            placeholder="Поиск по названию (Bape, Wings, Corteiz...)"
+            aria-label="Поиск по названию товара"
+            class="w-full border border-hair bg-card text-main px-3.5 py-2 pr-8 font-display text-xs uppercase tracking-wider outline-none focus:border-signal"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            onclick="clearCatalogSearch();"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-display text-xs text-muted hover:text-signal"
+            aria-label="Очистить поиск"
+          >
+            [X]
+          </button>
+        </div>
+      </div>
+
+      <!-- Фильтр категорий -->
+      <div id="category-tabs" class="flex flex-wrap gap-1.5 mb-3 font-display text-xs uppercase tracking-wider"></div>
+      <!-- Фильтр по цветам -->
+      <div id="color-tabs" class="flex flex-wrap items-center gap-1.5 mb-8 font-display text-xs uppercase tracking-wider"></div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hair"></div>
+    </section>
+
+    <!-- ==================== 5. LOG UPDATES ==================== -->
+    <section id="log-updates" class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-14 hair-b">
+      <div class="flex items-baseline justify-between mb-4">
+        <h2 class="font-display text-3xl sm:text-4xl uppercase">LOG UPDATES</h2>
+        <span class="font-display text-xs uppercase tracking-widest text-muted">HOVER FOR PREVIEW</span>
+      </div>
+      <div id="log-rows" class="border-t border-hair font-display text-xs uppercase tracking-wider"></div>
+    </section>
+
+    <!-- ==================== 6. DELIVERY ==================== -->
+    <section id="delivery" class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 hair-b">
+      <div class="p-6 sm:p-8 bg-surface md:hair-r hair-b md:border-b-0">
+        <p class="font-display text-xs text-signal uppercase mb-2">01 // AKTAU</p>
+        <h3 data-i18n="delAktauTitle" class="font-display text-3xl uppercase mb-2">АКТАУ — YANDEX GO / INDRIVE</h3>
+        <p data-i18n="delAktauDesc" class="text-xs text-muted leading-relaxed">Курьерская доставка по Актау в день подтверждения заказа.</p>
+      </div>
+      <div class="p-6 sm:p-8 bg-page md:hair-r hair-b md:border-b-0">
+        <p class="font-display text-xs text-signal uppercase mb-2">02 // KAZAKHSTAN</p>
+        <h3 data-i18n="delKzTitle" class="font-display text-3xl uppercase mb-2">КАЗАХСТАН — КАЗПОЧТА</h3>
+        <p data-i18n="delKzDesc" class="text-xs text-muted leading-relaxed">Отправка в любой город РК с трек-номером.</p>
+      </div>
+      <div class="p-6 sm:p-8 bg-surface">
+        <p class="font-display text-xs text-signal uppercase mb-2">03 // PAYMENT</p>
+        <h3 data-i18n="delPayTitle" class="font-display text-3xl uppercase mb-2">KASPI / НАЛИЧНЫЕ</h3>
+        <p data-i18n="delPayDesc" class="text-xs text-muted leading-relaxed">Оплата переводом или наличными после подтверждения в WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SOCIALS BLOCK ==================== -->
+    <section id="socials" class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-14 hair-b bg-page">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 hair-b pb-4 mb-6">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.2em] text-signal">06 // CHANNELS</p>
+          <h2 data-i18n="socialsTitle" class="font-display text-4xl sm:text-5xl uppercase leading-none">НАШИ СОЦСЕТИ</h2>
+        </div>
+        <span class="font-display text-xs uppercase tracking-widest text-muted">UNDR® AKTAU</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-hair">
+        <a href="https://instagram.com/undr.store_aktau12" target="_blank" rel="noopener noreferrer" class="bg-card hair-r hair-b p-6 hover:bg-signal hover:text-white transition-colors flex flex-col justify-between gap-4">
+          <span class="font-display text-xs uppercase tracking-[0.2em] opacity-80">INSTAGRAM</span>
+          <div>
+            <p class="font-display text-xl uppercase leading-tight">@undr.store_aktau12</p>
+            <p class="text-xs opacity-75 mt-1">↗</p>
+          </div>
+        </a>
+
+        <a href="https://tiktok.com/@undr.store_aktau" target="_blank" rel="noopener noreferrer" class="bg-card hair-r hair-b p-6 hover:bg-signal hover:text-white transition-colors flex flex-col justify-between gap-4">
+          <span class="font-display text-xs uppercase tracking-[0.2em] opacity-80">TIKTOK</span>
+          <div>
+            <p class="font-display text-xl uppercase leading-tight">@undr.store_aktau</p>
+            <p class="text-xs opacity-75 mt-1">↗</p>
+          </div>
+        </a>
+
+        <a href="https://t.me/UNDRSTORE_AKTAU" target="_blank" rel="noopener noreferrer" class="bg-card hair-r hair-b p-6 hover:bg-signal hover:text-white transition-colors flex flex-col justify-between gap-4">
+          <span class="font-display text-xs uppercase tracking-[0.2em] opacity-80">TELEGRAM</span>
+          <div>
+            <p class="font-display text-xl uppercase leading-tight">UNDRSTORE_AKTAU</p>
+            <p class="text-xs opacity-75 mt-1">↗</p>
+          </div>
+        </a>
+
+        <a href="https://wa.me/77085636505" target="_blank" rel="noopener noreferrer" class="bg-card hair-r hair-b p-6 hover:bg-signal hover:text-white transition-colors flex flex-col justify-between gap-4">
+          <span class="font-display text-xs uppercase tracking-[0.2em] opacity-80">WHATSAPP #1</span>
+          <div>
+            <p class="font-display text-xl uppercase leading-tight">+7 708 563 65 05</p>
+            <p class="text-xs opacity-75 mt-1">↗</p>
+          </div>
+        </a>
+
+        <a href="https://wa.me/77752428240" target="_blank" rel="noopener noreferrer" class="bg-card hair-r hair-b p-6 hover:bg-signal hover:text-white transition-colors flex flex-col justify-between gap-4">
+          <span class="font-display text-xs uppercase tracking-[0.2em] opacity-80">WHATSAPP #2</span>
+          <div>
+            <p class="font-display text-xl uppercase leading-tight">+7 775 242 82 40</p>
+            <p class="text-xs opacity-75 mt-1">↗</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-14 bg-surface">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end hair-b pb-10">
+      <div class="lg:col-span-9">
+        <p class="font-display uppercase text-[14vw] sm:text-[9vw] lg:text-[100px] leading-[0.84]">
+          THIS IS NOT<br/>FAST FASHION
+        </p>
+      </div>
+      <div class="lg:col-span-3 flex flex-col lg:items-end gap-1.5 font-display text-xs uppercase tracking-[0.18em]">
+        <a href="#shop" class="hover:text-signal">CATALOG</a>
+        <button onclick="openSizeGuideModal()" class="hover:text-signal text-left lg:text-right">SIZE GUIDE</button>
+        <button onclick="openAssetModal()" class="admin-only hidden hover:text-signal text-left lg:text-right">ORIG. PHOTOS</button>
+        <a href="https://instagram.com/undr.store_aktau12" target="_blank" rel="noopener noreferrer" class="hover:text-signal">@undr.store_aktau12</a>
+        <a href="https://tiktok.com/@undr.store_aktau" target="_blank" rel="noopener noreferrer" class="hover:text-signal">@undr.store_aktau</a>
+        <a href="https://t.me/UNDRSTORE_AKTAU" target="_blank" rel="noopener noreferrer" class="hover:text-signal">UNDRSTORE_AKTAU</a>
+        <a href="https://wa.me/77085636505" target="_blank" rel="noopener noreferrer" class="hover:text-signal">WA +7 708 563 65 05</a>
+        <a href="https://wa.me/77752428240" target="_blank" rel="noopener noreferrer" class="hover:text-signal">WA +7 775 242 82 40</a>
+      </div>
+    </div>
+    <div class="pt-5 flex flex-col sm:flex-row justify-between gap-2 font-display text-xs uppercase tracking-widest text-muted">
+      <span ondblclick="toggleAdminMode()" title="" class="select-none cursor-default">© 2026 UNDR®</span>
+      <span>AKTAU, KAZAKHSTAN // 100% PURE COTTON</span>
+    </div>
+  </footer>
+
+  <!-- ==================== PAGE / MODAL: SIZE GUIDE (#size-guide-modal) ==================== -->
+  <div id="size-guide-modal" class="fixed inset-0 z-[210] hidden scrim-bg flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-card hair-box my-auto overflow-hidden">
+      <div class="bg-surface px-5 py-4 hair-b flex items-center justify-between gap-3">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.2em] text-signal">SIZE PAGE // ALL ITEMS</p>
+          <h3 data-i18n="sizePageTitle" class="font-display text-3xl uppercase leading-none">РАЗМЕРНАЯ СЕТКА (ВСЕ ВМЕСТЕ)</h3>
+        </div>
+        <button onclick="closeSizeGuideModal()" class="font-display text-xs uppercase px-3 py-1.5 border border-hair bg-invert">
+          [ X ]
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="flex items-center justify-between text-xs font-display uppercase tracking-wider text-muted">
+          <span data-i18n="sizePageSubtitle">ЗАМЕРЫ ПО КАЖДОЙ МОДЕЛИ (РАЗМЕР M • 100% ХЛОПОК)</span>
+          <span class="text-signal">CM / KG</span>
+        </div>
+
+        <div id="size-guide-list" class="overflow-x-auto"></div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="closeSizeGuideModal()" class="font-display text-xs uppercase tracking-widest px-5 py-3 bg-signal text-white border border-signal hover:bg-invert transition-colors">
+            [ <span data-i18n="closeBtn">ЗАКРЫТЬ</span> ]
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 1: PHOTO ASSET LOADER (#asset-modal) ==================== -->
+  <div id="asset-modal" class="fixed inset-0 z-[200] hidden scrim-bg flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-card hair-box my-auto overflow-hidden">
+      <div class="bg-surface px-5 py-4 hair-b flex items-center justify-between gap-3">
+        <div>
+          <p class="font-display text-xs uppercase tracking-[0.2em] text-signal">ASSET LOADER // undr_orig_photos_v1</p>
+          <h3 data-i18n="assetTitle" class="font-display text-3xl uppercase leading-none">ЗАГРУЗКА ОРИГИНАЛЬНЫХ ФОТО</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetOriginalPhotos()" class="font-display text-xs uppercase px-3 py-1.5 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal">
+            [ <span data-i18n="resetBtn">СБРОСИТЬ</span> ]
+          </button>
+          <button onclick="closeAssetModal()" class="font-display text-xs uppercase px-3 py-1.5 border border-hair bg-invert">
+            [ X ]
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <label id="asset-dropzone" class="block border-2 border-dashed border-hair hover:border-signal bg-surface p-6 text-center cursor-pointer transition-colors">
+          <input id="asset-bulk-input" type="file" accept="image/*" multiple class="hidden" onchange="handleBulkPhotoUpload(this.files); this.value='';" />
+          <span class="font-display text-2xl sm:text-3xl uppercase block" data-i18n="bulkUploadTitle">
+            [ ЗАГРУЗИТЬ ВСЕ СРАЗУ ]
+          </span>
+          <span class="text-xs text-muted block mt-1" data-i18n="bulkUploadHint">
+            Перетащите файлы или выберите несколько фото — они автоматически сопоставятся по имени (IMG_9413.JPG и т.д.)
+          </span>
+        </label>
+
+        <div id="asset-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-h-[56vh] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PRODUCT DETAIL (#product-modal) ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-[180] hidden scrim-bg flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-card hair-box grid grid-cols-1 md:grid-cols-2 my-auto">
+      <div class="bg-surface p-5 sm:p-6 md:hair-r hair-b md:border-b-0 flex flex-col justify-between gap-4">
+        <div class="relative aspect-square bg-page hair-box p-4 flex items-center justify-center overflow-hidden">
+          <div id="pm-media" class="w-full h-full flex items-center justify-center"></div>
+          <span id="pm-code" class="absolute top-2.5 left-2.5 font-display text-xs bg-invert px-2 py-0.5"></span>
+        </div>
+
+        <label class="admin-only hidden cursor-pointer w-full font-display text-xs uppercase tracking-widest py-2.5 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal text-center transition-colors">
+          <input type="file" accept="image/*" class="hidden" onchange="handleSingleItemUpload(activeProductId, this.files); this.value='';" />
+          [ <span data-i18n="replacePhotoBtn">ЗАМЕНИТЬ ФОТО</span> ]
+        </label>
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between font-display text-xs uppercase tracking-widest text-signal mb-1">
+            <span id="pm-color"></span>
+            <span>100% ЧИСТЫЙ ХЛОПОК / 0% ПОЛИЭСТЕРА</span>
+          </div>
+          <h3 id="pm-title" class="font-display text-3xl sm:text-4xl uppercase leading-none mb-2"></h3>
+          <p id="pm-price" class="font-display text-3xl text-signal mb-3"></p>
+          <p id="pm-desc" class="text-xs text-muted leading-relaxed mb-4"></p>
+
+          <div id="pm-sizes" class="mb-4 hair-box bg-surface p-3 text-xs font-display uppercase tracking-wider"></div>
+
+          <div class="mb-5">
+            <button onclick="openSizeGuideModal()" class="w-full hair-box bg-card p-2.5 font-display text-[11px] uppercase tracking-widest hover:bg-signal hover:text-white hover:border-signal transition-colors text-left flex items-center justify-between">
+              <span data-i18n="sizePageBtn">ВСЕ РАЗМЕРЫ</span>
+              <span>↗</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-display text-xs uppercase tracking-widest text-muted">QTY</span>
+            <div class="flex hair-box bg-surface font-display text-sm">
+              <button onclick="changePmQty(-1)" class="w-9 h-9 hover:bg-signal hover:text-white">−</button>
+              <span id="pm-qty" class="w-9 flex items-center justify-center font-bold">1</span>
+              <button onclick="changePmQty(1)" class="w-9 h-9 hover:bg-signal hover:text-white">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="addPmToCart()" class="font-display text-xs uppercase tracking-widest py-3.5 border border-hair bg-surface text-main hover:bg-invert transition-colors">
+            [ <span data-i18n="addToCart">В КОРЗИНУ</span> ]
+          </button>
+          <button onclick="orderPmWhatsApp()" class="font-display text-xs uppercase tracking-widest py-3.5 border border-signal bg-signal text-white hover:bg-invert transition-colors">
+            [ <span data-i18n="orderWa">ЗАКАЗАТЬ WA</span> ]
+          </button>
+          <button onclick="closeProductModal()" class="sm:col-span-2 font-display text-xs uppercase tracking-widest py-2.5 border border-hair text-muted hover:text-main">
+            [ <span data-i18n="closeBtn">ЗАКРЫТЬ</span> ]
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER 3: SHOPPING BAG & CHECKOUT (#cart-drawer) ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-[190] hidden scrim-bg flex justify-end">
+    <div class="w-full max-w-md h-full bg-surface hair-l p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between hair-b pb-4 mb-4">
+          <h3 class="font-display text-3xl uppercase">КОРЗИНА // UNDR®</h3>
+          <button onclick="closeCartDrawer()" class="font-display text-xs px-2.5 py-1 border border-hair bg-card text-main">[ X ]</button>
+        </div>
+
+        <div id="cart-items-list" class="space-y-2.5 mb-5"></div>
+
+        <div class="hair-t pt-4 space-y-2.5 text-xs">
+          <p class="font-display uppercase tracking-widest text-muted" data-i18n="checkoutTitle">
+            ОФОРМЛЕНИЕ (ОБЯЗАТЕЛЬНО: ФАМИЛИЯ И ПОЧТА)
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="co-firstname" type="text" placeholder="Имя (необязательно)" class="border border-hair bg-card text-main px-3 py-2 outline-none" />
+            <input id="co-lastname" type="text" required placeholder="Фамилия *" class="border border-hair bg-card text-main px-3 py-2 outline-none" />
+          </div>
+          <input id="co-email" type="email" required placeholder="Почта / Email *" class="border border-hair bg-card text-main px-3 py-2 w-full outline-none" />
+          <input id="co-phone" type="tel" placeholder="Телефон / WhatsApp" class="border border-hair bg-card text-main px-3 py-2 w-full outline-none" />
+          <select id="co-delivery" class="border border-hair bg-card text-main px-3 py-2 w-full font-display uppercase text-xs outline-none">
+            <option value="Актау — Yandex Go / InDrive">Актау — Yandex Go / InDrive</option>
+            <option value="Казахстан — Казпочта">Казахстан — Казпочта</option>
+          </select>
+          <select id="co-wa-phone" class="border border-hair bg-card text-main px-3 py-2 w-full font-display uppercase text-xs outline-none">
+            <option value="77085636505">WhatsApp: +7 708 563 65 05</option>
+            <option value="77752428240">WhatsApp: +7 775 242 82 40</option>
+          </select>
+          <p id="co-error" class="hidden text-signal font-display uppercase text-xs"></p>
+        </div>
+      </div>
+
+      <div class="hair-t pt-4 space-y-3 mt-4">
+        <div class="flex items-baseline justify-between font-display text-2xl uppercase">
+          <span>TOTAL</span>
+          <span id="cart-subtotal" class="text-signal">0 ₸</span>
+        </div>
+        <button onclick="submitCartWhatsApp()" class="w-full font-display text-xs uppercase tracking-widest py-4 bg-signal text-white border border-signal hover:bg-invert transition-colors">
+          [ <span data-i18n="checkoutWa">ОФОРМИТЬ В WHATSAPP</span> ]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = "77085636505";
+    const WHATSAPP_PHONE_ALT = "77752428240";
+    const PHOTO_STORAGE_KEY = "undr_orig_photos_v1";
+    const THEME_STORAGE_KEY = "undr_theme_v1";
+
+    const catalog = [
+      {
+        id: 1, code: "01", filename: "IMG_9413.JPG", category: "sweatshirts", color: "Black", motif: "bape", price: 8000,
+        title: { ru: "Свитшот BAPE STA Black", en: "BAPE STA Sweatshirt Black" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "68 см", chest: "114 см", shoulder: "55 см", sleeve: "53 см", weight: "48–66 кг" }
+      },
+      {
+        id: 2, code: "02", filename: "IMG_9418.JPG", category: "sweatshirts", color: "Blue", motif: "bape", price: 8000,
+        title: { ru: "Свитшот BAPE STA Blue", en: "BAPE STA Sweatshirt Blue" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "68 см", chest: "114 см", shoulder: "55 см", sleeve: "53 см", weight: "48–66 кг" }
+      },
+      {
+        id: 3, code: "03", filename: "IMG_9404.JPG", category: "hoodies", color: "Black", motif: "wings", price: 8500,
+        title: { ru: "Худи Wings Black", en: "Wings Hoodie Black" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "69 см", chest: "116 см", shoulder: "56 см", sleeve: "55 см", weight: "—" }
+      },
+      {
+        id: 4, code: "04", filename: "IMG_9408.JPG", category: "hoodies", color: "Grey", motif: "essentials", price: 10000,
+        title: { ru: "Худи Essentials Grey", en: "Essentials Hoodie Grey" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "68 см", chest: "124 см", shoulder: "60 см", sleeve: "54 см", weight: "50–60 кг" }
+      },
+      {
+        id: 6, code: "05", filename: "IMG_9405.JPG", category: "hoodies", color: "White & Black", motif: "star", price: 10000,
+        title: { ru: "Худи Corteiz White & Black", en: "Corteiz Hoodie White & Black" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "71 см", chest: "128 см", shoulder: "62 см", sleeve: "58.5 см", weight: "—" }
+      },
+      {
+        id: 7, code: "06", filename: "IMG_9410.JPG", category: "hoodies", color: "Grey", motif: "heart", price: 9000,
+        title: { ru: "Худи Heart Grey", en: "Heart Hoodie Grey" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "68 см", chest: "116 см", shoulder: "58 см", sleeve: "53 см", weight: "45–60 кг" }
+      },
+      {
+        id: 8, code: "07", filename: "IMG_9419.JPG", category: "hoodies", color: "Black", motif: "heart", price: 9000,
+        title: { ru: "Худи Heart Black", en: "Heart Hoodie Black" },
+        desc: { ru: "100% чистый хлопок, 0% полиэстера.", en: "100% pure cotton, 0% polyester." },
+        sizes: { size: "M", length: "68 см", chest: "116 см", shoulder: "58 см", sleeve: "53 см", weight: "45–60 кг" }
+      },
+    ];
+
+    const logItems = [
+      { code: "03", label: "DROP_04 // WINGS HOODIE BLACK", status: "LIVE", id: 3 },
+      { code: "01", label: "DROP_04 // BAPE STA SWEATSHIRT BLACK", status: "LIVE", id: 1 },
+      { code: "05", label: "DROP_04 // CORTEIZ WHITE & BLACK", status: "LIMITED", id: 6 },
+      { code: "04", label: "ARCHIVE // ESSENTIALS GREY", status: "COTTON", id: 4 },
+    ];
+
+    const i18n = {
+      ru: {
+        navDrop: "DROP_04", navShop: "КАТАЛОГ", navLog: "LOG", navDelivery: "ДОСТАВКА", navSizes: "[ РАЗМЕРЫ ]",
+        origPhotosBtn: "ОРИГ. ФОТО", bagLabel: "КОРЗИНА",
+        heroSubtitle: "7 проверенных позиций из чистого хлопка без полиэстера. Смелый силуэт UNDR® для Актау.",
+        enterDrop: "ENTER DROP", heroUploadBtn: "ЗАГРУЗИТЬ ОРИГ. ФОТО", sizePageBtn: "ВСЕ РАЗМЕРЫ",
+        sizePageTitle: "РАЗМЕРНАЯ СЕТКА (ВСЕ ВМЕСТЕ)",
+        sizePageSubtitle: "ЗАМЕРЫ ПО КАЖДОЙ МОДЕЛИ (РАЗМЕР M • 100% ХЛОПОК)",
+        colorFilterLabel: "ЦВЕТ:",
+        searchPlaceholder: "Поиск по названию (Bape, Wings, Corteiz...)",
+        resetFiltersBtn: "Сбросить фильтры",
+        measureSize: "РАЗМЕР", measureChest: "БЮСТ", measureLength: "ДЛИНА", measureShoulder: "ПЛЕЧИ", measureSleeve: "РУКАВ", measureWeight: "ВЕС",
+        catalogTitle: "КАТАЛОГ",
+        sortDefault: "СОРТИРОВКА: БАЗА", sortAsc: "ЦЕНА: ДЕШЕВЛЕ", sortDesc: "ЦЕНА: ДОРОЖЕ",
+        delAktauTitle: "АКТАУ — YANDEX GO / INDRIVE", delAktauDesc: "Курьерская доставка по Актау в день подтверждения заказа.",
+        delKzTitle: "КАЗАХСТАН — КАЗПОЧТА", delKzDesc: "Отправка в любой город РК с трек-номером.",
+        delPayTitle: "KASPI / НАЛИЧНЫЕ", delPayDesc: "Оплата переводом или наличными после подтверждения в WhatsApp.",
+        socialsTitle: "НАШИ СОЦСЕТИ",
+        assetTitle: "ЗАГРУЗКА ОРИГИНАЛЬНЫХ ФОТО", resetBtn: "СБРОСИТЬ",
+        bulkUploadTitle: "[ ЗАГРУЗИТЬ ВСЕ СРАЗУ ]",
+        bulkUploadHint: "Перетащите файлы или выберите несколько фото — они автоматически сопоставятся по имени (IMG_9413.JPG и т.д.)",
+        replacePhotoBtn: "ЗАМЕНИТЬ ФОТО", addToCart: "В КОРЗИНУ", orderWa: "ЗАКАЗАТЬ WA", closeBtn: "ЗАКРЫТЬ",
+        checkoutTitle: "ОФОРМЛЕНИЕ (ОБЯЗАТЕЛЬНО: ФАМИЛИЯ И ПОЧТА)",
+        checkoutWa: "ОФОРМИТЬ В WHATSAPP",
+        errLastName: "Укажите фамилию.", errEmail: "Укажите корректную почту (Email).",
+        errEmptyCart: "Корзина пуста.",
+        photoBtn: "ФОТО", uploadBtn: "ЗАГРУЗИТЬ ФОТО",
+        toastSaved: "ФОТО СОХРАНЕНО", toastBulk: "ЗАГРУЖЕНО ФОТО:", toastReset: "ФОТО СБРОШЕНЫ",
+        toastQuota: "ПРИМЕНЕНО (ЛИМИТ LOCALSTORAGE)",
+        noItems: "ПО ВЫБРАННЫМ ФИЛЬТРАМ ТОВАРОВ НЕТ",
+      },
+      en: {
+        navDrop: "DROP_04", navShop: "CATALOG", navLog: "LOG", navDelivery: "DELIVERY", navSizes: "[ SIZES ]",
+        origPhotosBtn: "ORIG. PHOTOS", bagLabel: "BAG",
+        heroSubtitle: "7 verified 100% cotton pieces, 0% polyester. Bold UNDR® silhouette for Aktau.",
+        enterDrop: "ENTER DROP", heroUploadBtn: "UPLOAD ORIG. PHOTOS", sizePageBtn: "ALL SIZES",
+        sizePageTitle: "SIZE GUIDE (ALL ITEMS)",
+        sizePageSubtitle: "MEASUREMENTS BY ITEM (SIZE M • 100% COTTON)",
+        colorFilterLabel: "COLOR:",
+        searchPlaceholder: "Search by name (Bape, Wings, Corteiz...)",
+        resetFiltersBtn: "Reset filters",
+        measureSize: "SIZE", measureChest: "CHEST", measureLength: "LENGTH", measureShoulder: "SHOULDER", measureSleeve: "SLEEVE", measureWeight: "WEIGHT",
+        catalogTitle: "CATALOG",
+        sortDefault: "SORT: DEFAULT", sortAsc: "PRICE: LOW → HIGH", sortDesc: "PRICE: HIGH → LOW",
+        delAktauTitle: "AKTAU — YANDEX GO / INDRIVE", delAktauDesc: "Same-day courier delivery in Aktau after confirmation.",
+        delKzTitle: "KAZAKHSTAN — KAZPOST", delKzDesc: "Nationwide shipping with tracking number.",
+        delPayTitle: "KASPI / CASH", delPayDesc: "Card transfer or cash after WhatsApp confirmation.",
+        socialsTitle: "OUR SOCIALS",
+        assetTitle: "UPLOAD ORIGINAL PHOTOS", resetBtn: "RESET",
+        bulkUploadTitle: "[ UPLOAD ALL AT ONCE ]",
+        bulkUploadHint: "Drop or pick multiple files — auto-matched by filename (IMG_9413.JPG, etc.)",
+        replacePhotoBtn: "REPLACE PHOTO", addToCart: "ADD TO BAG", orderWa: "ORDER WA", closeBtn: "CLOSE",
+        checkoutTitle: "CHECKOUT (REQUIRED: LAST NAME & EMAIL)",
+        checkoutWa: "CHECKOUT IN WHATSAPP",
+        errLastName: "Last name is required.", errEmail: "Valid email is required.",
+        errEmptyCart: "Your bag is empty.",
+        photoBtn: "PHOTO", uploadBtn: "UPLOAD PHOTO",
+        toastSaved: "PHOTO SAVED", toastBulk: "PHOTOS UPLOADED:", toastReset: "PHOTOS RESET",
+        toastQuota: "APPLIED (LOCALSTORAGE FULL)",
+        noItems: "NO ITEMS MATCH SELECTED FILTERS",
+      },
+    };
+
+    let currentLang = "ru";
+    let currentCategory = "all";
+    let currentColor = "all";
+    let searchQuery = "";
+    let currentSort = "default";
+    let activeProductId = null;
+    let pmQty = 1;
+    let cart = [];
+    let origPhotos = {};
+    let isAdminMode = false;
+
+    function formatKzt(num) {
+      return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    }
+
+    function updateAdminVisibility() {
+      document.querySelectorAll(".admin-only").forEach(el => {
+        if (isAdminMode) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+    }
+
+    function toggleAdminMode() {
+      isAdminMode = !isAdminMode;
+      try { localStorage.setItem("undr_admin_mode", isAdminMode ? "1" : "0"); } catch (_) {}
+      updateAdminVisibility();
+      renderCatalog();
+      showToast(isAdminMode ? "ADMIN MODE: ON" : "ADMIN MODE: OFF");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-banner");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    function svgGarmentFallback(item) {
+      const fill = item.color === "Black" ? "#121215" : item.color === "Blue" ? "#182B4D" : item.color === "Grey" ? "#C9CDD1" : "#EFEFEA";
+      const stroke = item.color === "Black" ? "#3F3F46" : "#0A0A0A";
+      const motif =
+        item.motif === "bape" ? `<ellipse cx="200" cy="222" rx="52" ry="62" fill="#F5F5F5" stroke="#0A0A0A" stroke-width="4"/><circle cx="178" cy="206" r="13" fill="#6E7378"/><circle cx="220" cy="210" r="15" fill="#4B4F54"/>` :
+        item.motif === "wings" ? `<path d="M192 195 C150 165, 118 180, 108 216 C128 216, 138 225, 122 246 L192 220 Z" fill="#E6E8EC" stroke="#E50914" stroke-width="2.5"/><path d="M208 195 C250 165, 282 180, 292 216 C272 216, 262 225, 278 246 L208 220 Z" fill="#E6E8EC" stroke="#E50914" stroke-width="2.5"/>` :
+        item.motif === "star" ? `<polygon points="200,175 215,212 255,215 224,238 234,276 200,254 166,276 176,238 145,215 185,212" fill="#E50914" stroke="#0A0A0A" stroke-width="3"/>` :
+        item.motif === "heart" ? `<path d="M236 196 C236 182, 256 180, 260 192 C264 180, 284 182, 284 196 C284 212, 260 226, 260 226 C260 226, 236 212, 236 196 Z" fill="#E50914"/>` :
+        `<text x="200" y="220" text-anchor="middle" fill="${item.color === "Black" ? "#D4D4D8" : "#0A0A0A"}" font-family="Oswald, sans-serif" font-size="24" font-weight="700">ESSENTIALS</text>`;
+      return `<svg viewBox="0 0 400 410" class="w-full h-full object-contain"><path d="M135 124 L56 244 L96 270 L144 196 L144 356 L256 356 L256 196 L304 270 L344 244 L265 124 Z" fill="${fill}" stroke="${stroke}" stroke-width="4.5"/>${motif}</svg>`;
+    }
+
+    function getItemPhotoSrc(item) {
+      return origPhotos[`item_${item.id}`] || origPhotos[item.filename.toLowerCase()] || item.filename;
+    }
+
+    function renderItemMedia(item) {
+      const src = getItemPhotoSrc(item);
+      return `
+        <img src="${src}" alt="${item.title[currentLang]}" class="card-zoom w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hidden w-full h-full items-center justify-center">${svgGarmentFallback(item)}</div>
+      `;
+    }
+
+    function applyTheme(mode) {
+      const next = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (_) {}
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.textContent = next === "dark" ? "[ DARK ]" : "[ LIGHT ]";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById("lang-ru").className = lang === "ru" ? "px-2 py-1 bg-signal text-white font-bold" : "px-2 py-1 bg-card text-main font-bold";
+      document.getElementById("lang-en").className = lang === "en" ? "px-2 py-1 bg-signal text-white font-bold" : "px-2 py-1 bg-card text-main font-bold";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      const searchInput = document.getElementById("catalog-search");
+      if (searchInput) searchInput.placeholder = i18n[lang].searchPlaceholder;
+      renderCategoryTabs();
+      renderColorTabs();
+      renderCatalog();
+      renderFeature();
+      renderLog();
+      renderCart();
+      renderSizeGuide();
+      if (!document.getElementById("asset-modal").classList.contains("hidden")) renderAssetSlots();
+      if (activeProductId && !document.getElementById("product-modal").classList.contains("hidden")) fillProductModal(activeProductId);
+    }
+
+    function toggleNavDrawer() {
+      document.getElementById("nav-drawer").classList.toggle("hidden");
+    }
+
+    function clearCatalogSearch() {
+      searchQuery = "";
+      const input = document.getElementById("catalog-search");
+      if (input) input.value = "";
+      renderCatalog();
+    }
+
+    function resetCatalogFilters() {
+      currentCategory = "all";
+      currentColor = "all";
+      searchQuery = "";
+      currentSort = "default";
+      const input = document.getElementById("catalog-search");
+      if (input) input.value = "";
+      const sortSel = document.getElementById("sort-select");
+      if (sortSel) sortSel.value = "default";
+      renderCategoryTabs();
+      renderColorTabs();
+      renderCatalog();
+    }
+
+    function renderSizeGuide() {
+      const t = i18n[currentLang];
+      const listEl = document.getElementById("size-guide-list");
+      if (!listEl) return;
+      listEl.innerHTML = `
+        <table class="w-full hair-box bg-surface font-display text-xs uppercase tracking-wider text-left border-collapse">
+          <thead class="bg-invert">
+            <tr>
+              <th class="p-3 hair-r"># / MODEL</th>
+              <th class="p-3 hair-r">${t.measureSize}</th>
+              <th class="p-3 hair-r">${t.measureLength}</th>
+              <th class="p-3 hair-r">${t.measureChest}</th>
+              <th class="p-3 hair-r">${t.measureShoulder}</th>
+              <th class="p-3 hair-r">${t.measureSleeve}</th>
+              <th class="p-3">${t.measureWeight}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${catalog.map(item => `
+              <tr class="hair-t hover:bg-card transition-colors">
+                <td class="p-3 hair-r font-bold">
+                  <button onclick="closeSizeGuideModal(); openProductModal(${item.id});" class="hover:text-signal text-left uppercase">
+                    ${item.code}. ${item.title[currentLang]}
+                  </button>
+                </td>
+                <td class="p-3 hair-r"><span class="bg-signal text-white px-1.5 py-0.5 text-[10px]">${item.sizes.size}</span></td>
+                <td class="p-3 hair-r">${item.sizes.length}</td>
+                <td class="p-3 hair-r">${item.sizes.chest}</td>
+                <td class="p-3 hair-r">${item.sizes.shoulder}</td>
+                <td class="p-3 hair-r">${item.sizes.sleeve}</td>
+                <td class="p-3 text-signal">${item.sizes.weight}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderCategoryTabs() {
+      const tabs = [
+        { id: "all", ru: "ВСЕ (7)", en: "ALL (7)" },
+        { id: "hoodies", ru: "ХУДИ (5)", en: "HOODIES (5)" },
+        { id: "sweatshirts", ru: "СВИТШОТЫ (2)", en: "SWEATSHIRTS (2)" },
+      ];
+      document.getElementById("category-tabs").innerHTML = tabs.map(t => `
+        <button onclick="currentCategory='${t.id}'; renderCategoryTabs(); renderCatalog();" class="px-3.5 py-1.5 border border-hair ${currentCategory === t.id ? 'bg-invert' : 'bg-card text-main hover:bg-signal hover:text-white hover:border-signal'}">${t[currentLang]}</button>
+      `).join("");
+    }
+
+    function renderColorTabs() {
+      const colors = [
+        { id: "all", ru: "ВСЕ ЦВЕТА", en: "ALL COLORS", dot: null },
+        { id: "Black", ru: "ЧЁРНЫЙ", en: "BLACK", dot: "#121215" },
+        { id: "Blue", ru: "СИНИЙ", en: "BLUE", dot: "#182B4D" },
+        { id: "Grey", ru: "СЕРЫЙ", en: "GREY", dot: "#A1A5AA" },
+        { id: "White & Black", ru: "БЕЛЫЙ / ЧЁРНЫЙ", en: "WHITE & BLACK", dot: "#EFEFEA" },
+      ];
+      const t = i18n[currentLang];
+      document.getElementById("color-tabs").innerHTML = `
+        <span class="text-muted mr-1 text-[11px]">${t.colorFilterLabel}</span>
+        ${colors.map(c => `
+          <button onclick="currentColor='${c.id}'; renderColorTabs(); renderCatalog();" class="px-3 py-1 border border-hair flex items-center gap-1.5 text-[11px] transition-colors ${currentColor === c.id ? 'bg-signal text-white border-signal' : 'bg-card text-main hover:border-signal'}">
+            ${c.dot ? `<span class="w-2.5 h-2.5 inline-block border border-hair" style="background:${c.dot};"></span>` : ""}
+            <span>${c[currentLang]}</span>
+          </button>
+        `).join("")}
+      `;
+    }
+
+    function renderCatalog() {
+      const t = i18n[currentLang];
+      const q = searchQuery.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+
+      let list = catalog.filter(item => {
+        const matchCat = currentCategory === "all" || item.category === currentCategory;
+        const matchColor = currentColor === "all" || item.color === currentColor;
+        const matchSearch = !q ||
+          item.title.ru.toLowerCase().includes(q) ||
+          item.title.en.toLowerCase().includes(q) ||
+          item.color.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q);
+        return matchCat && matchColor && matchSearch;
+      });
+
+      if (currentSort === "asc") list.sort((a, b) => a.price - b.price);
+      if (currentSort === "desc") list.sort((a, b) => b.price - a.price);
+
+      document.getElementById("catalog-count").textContent = `${list.length} / ${catalog.length}`;
+
+      if (!list.length) {
+        document.getElementById("catalog-grid").innerHTML = `
+          <div class="col-span-full bg-card hair-r hair-b p-12 text-center font-display text-sm uppercase tracking-widest text-muted space-y-4">
+            <p>${t.noItems}</p>
+            <button onclick="resetCatalogFilters();" class="px-4 py-2 border border-hair bg-invert text-xs uppercase tracking-wider hover:bg-signal hover:border-signal transition-colors">
+              [ ${t.resetFiltersBtn} ]
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById("catalog-grid").innerHTML = list.map(item => `
+        <article class="product-card bg-card hair-r hair-b flex flex-col justify-between">
+          <div onclick="openProductModal(${item.id})" class="cursor-pointer relative aspect-[4/5] bg-surface p-4 flex items-center justify-center overflow-hidden hair-b">
+            ${renderItemMedia(item)}
+            <span class="absolute top-2.5 left-2.5 font-display text-xs bg-invert px-2 py-0.5">${item.code}</span>
+            <span class="absolute top-2.5 right-2.5 font-display text-[10px] bg-signal text-white px-1.5 py-0.5">SIZE ${item.sizes.size}</span>
+          </div>
+
+          <div class="p-4 flex flex-col gap-3">
+            <div onclick="openProductModal(${item.id})" class="cursor-pointer">
+              <div class="flex items-center justify-between font-display text-[11px] uppercase tracking-wider text-muted mb-1">
+                <span>${item.color}</span>
+                <span>100% COTTON</span>
+              </div>
+              <h3 class="font-display text-xl uppercase leading-tight hover:text-signal transition-colors">${item.title[currentLang]}</h3>
+            </div>
+
+            <div class="hair-box bg-surface p-2 text-[10px] font-display uppercase tracking-wider grid grid-cols-2 gap-x-2 gap-y-0.5">
+              <div class="flex justify-between"><span class="text-muted">${t.measureLength}:</span><span>${item.sizes.length}</span></div>
+              <div class="flex justify-between"><span class="text-muted">${t.measureChest}:</span><span>${item.sizes.chest}</span></div>
+              <div class="flex justify-between"><span class="text-muted">${t.measureShoulder}:</span><span>${item.sizes.shoulder}</span></div>
+              <div class="flex justify-between"><span class="text-muted">${t.measureSleeve}:</span><span>${item.sizes.sleeve}</span></div>
+              ${item.sizes.weight !== "—" ? `<div class="col-span-2 flex justify-between pt-0.5 mt-0.5 hair-t"><span class="text-muted">${t.measureWeight}:</span><span class="text-signal">${item.sizes.weight}</span></div>` : ""}
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 hair-t gap-2">
+              <span class="font-display text-2xl">${formatKzt(item.price)}</span>
+              <div class="flex items-center gap-1.5">
+                <label onclick="event.stopPropagation();" class="admin-only ${isAdminMode ? '' : 'hidden'} cursor-pointer font-display text-[10px] uppercase tracking-wider px-2 py-1.5 border border-hair bg-surface text-main hover:bg-signal hover:text-white hover:border-signal transition-colors">
+                  <input type="file" accept="image/*" class="hidden" onchange="handleSingleItemUpload(${item.id}, this.files); this.value='';" />
+                  [ ${t.photoBtn} ]
+                </label>
+                <button onclick="event.stopPropagation(); addToCart(${item.id}, 1);" class="font-display text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-hair bg-invert hover:bg-signal hover:border-signal transition-colors">
+                  [ + ]
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderFeature() {
+      const wings = catalog.find(x => x.id === 3);
+      document.getElementById("feature-media-slot").innerHTML = renderItemMedia(wings);
+    }
+
+    function renderLog() {
+      document.getElementById("log-rows").innerHTML = logItems.map(row => `
+        <div
+          onclick="openProductModal(${row.id})"
+          onmouseenter="showLogBox(${row.id}, event)"
+          onmousemove="moveLogBox(event)"
+          onmouseleave="hideLogBox()"
+          class="cursor-pointer hair-b py-3 px-2 flex items-center justify-between gap-4 hover:bg-signal hover:text-white transition-colors"
+        >
+          <span class="truncate">${row.code}. ${row.label}</span>
+          <span class="shrink-0 font-bold">${row.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function showLogBox(id, e) {
+      const item = catalog.find(x => x.id === id);
+      if (!item) return;
+      const box = document.getElementById("log-hover-box");
+      box.innerHTML = renderItemMedia(item);
+      box.style.display = "block";
+      moveLogBox(e);
+    }
+    function moveLogBox(e) {
+      const box = document.getElementById("log-hover-box");
+      box.style.left = e.clientX + "px";
+      box.style.top = e.clientY + "px";
+    }
+    function hideLogBox() {
+      document.getElementById("log-hover-box").style.display = "none";
+    }
+
+    function loadOrigPhotos() {
+      try {
+        const raw = localStorage.getItem(PHOTO_STORAGE_KEY);
+        if (raw) origPhotos = JSON.parse(raw) || {};
+      } catch (_) {
+        origPhotos = {};
+      }
+    }
+
+    function saveOrigPhotos() {
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(origPhotos));
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxSide = 960;
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                const ratio = Math.min(maxSide / width, maxSide / height);
+                width = Math.round(width * ratio);
+                height = Math.round(height * ratio);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.8);
+              resolve(dataUrl.length < reader.result.length ? dataUrl : reader.result);
+            } catch (_) {
+              resolve(reader.result);
+            }
+          };
+          img.onerror = () => resolve(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleSingleItemUpload(productId, files) {
+      if (!files || !files.length) return;
+      const item = catalog.find(x => x.id === productId);
+      if (!item) return;
+      const dataUrl = await compressImageFile(files[0]);
+      origPhotos[`item_${item.id}`] = dataUrl;
+      origPhotos[item.filename.toLowerCase()] = dataUrl;
+      const saved = saveOrigPhotos();
+      refreshAllMedia();
+      showToast(saved ? `${i18n[currentLang].toastSaved}: ${item.code}` : i18n[currentLang].toastQuota);
+    }
+
+    async function handleBulkPhotoUpload(files) {
+      if (!files || !files.length) return;
+      let count = 0;
+      for (const file of Array.from(files)) {
+        const dataUrl = await compressImageFile(file);
+        const nameLower = file.name.toLowerCase();
+        origPhotos[nameLower] = dataUrl;
+        const matched = catalog.find(x =>
+          nameLower.includes(x.filename.toLowerCase().replace(".jpg", "")) ||
+          nameLower.includes(`_${x.code}`)
+        );
+        if (matched) origPhotos[`item_${matched.id}`] = dataUrl;
+        count++;
+      }
+      const saved = saveOrigPhotos();
+      refreshAllMedia();
+      showToast(saved ? `${i18n[currentLang].toastBulk} ${count}` : i18n[currentLang].toastQuota);
+    }
+
+    function resetOriginalPhotos() {
+      origPhotos = {};
+      try { localStorage.removeItem(PHOTO_STORAGE_KEY); } catch (_) {}
+      refreshAllMedia();
+      showToast(i18n[currentLang].toastReset);
+    }
+
+    function refreshAllMedia() {
+      renderCatalog();
+      renderFeature();
+      renderAssetSlots();
+      if (activeProductId && !document.getElementById("product-modal").classList.contains("hidden")) {
+        fillProductModal(activeProductId);
+      }
+    }
+
+    function openAssetModal() {
+      renderAssetSlots();
+      document.getElementById("asset-modal").classList.remove("hidden");
+    }
+
+    function closeAssetModal() {
+      document.getElementById("asset-modal").classList.add("hidden");
+    }
+
+    function openSizeGuideModal() {
+      renderSizeGuide();
+      document.getElementById("size-guide-modal").classList.remove("hidden");
+    }
+
+    function closeSizeGuideModal() {
+      document.getElementById("size-guide-modal").classList.add("hidden");
+    }
+
+    function renderAssetSlots() {
+      document.getElementById("asset-slots-grid").innerHTML = catalog.map(item => {
+        const hasCustom = Boolean(origPhotos[`item_${item.id}`] || origPhotos[item.filename.toLowerCase()]);
+        return `
+          <div class="hair-box bg-surface p-3 flex flex-col justify-between gap-2.5">
+            <div class="relative aspect-square bg-card hair-box p-2 flex items-center justify-center overflow-hidden">
+              ${renderItemMedia(item)}
+              <span class="absolute top-1.5 left-1.5 font-display text-[10px] px-1.5 py-0.5 ${hasCustom ? 'bg-signal text-white' : 'bg-invert'}">${hasCustom ? 'ORIG OK' : item.code}</span>
+            </div>
+            <div>
+              <p class="font-display text-sm uppercase leading-tight truncate">${item.title[currentLang]}</p>
+              <p class="text-[10px] text-muted truncate">${item.filename}</p>
+            </div>
+            <label class="cursor-pointer w-full font-display text-[10px] uppercase tracking-wider py-2 border border-hair bg-card text-main hover:bg-signal hover:text-white hover:border-signal text-center transition-colors">
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleItemUpload(${item.id}, this.files); this.value='';" />
+              [ ${i18n[currentLang].uploadBtn} ]
+            </label>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(id) {
+      activeProductId = id;
+      pmQty = 1;
+      fillProductModal(id);
+      document.getElementById("product-modal").classList.remove("hidden");
+    }
+
+    function fillProductModal(id) {
+      const item = catalog.find(x => x.id === id);
+      if (!item) return;
+      const t = i18n[currentLang];
+      document.getElementById("pm-media").innerHTML = renderItemMedia(item);
+      document.getElementById("pm-code").textContent = `${item.code} // ${item.filename}`;
+      document.getElementById("pm-color").textContent = item.color;
+      document.getElementById("pm-title").textContent = item.title[currentLang];
+      document.getElementById("pm-price").textContent = formatKzt(item.price);
+      document.getElementById("pm-desc").textContent = item.desc[currentLang];
+      document.getElementById("pm-qty").textContent = pmQty;
+
+      document.getElementById("pm-sizes").innerHTML = `
+        <div class="flex items-center justify-between hair-b pb-1.5 mb-2">
+          <span class="text-muted">${t.measureSize}</span>
+          <span class="bg-signal text-white px-2 py-0.5 text-[10px]">${item.sizes.size}</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
+          <div class="flex justify-between"><span class="text-muted">${t.measureLength}:</span><span>${item.sizes.length}</span></div>
+          <div class="flex justify-between"><span class="text-muted">${t.measureChest}:</span><span>${item.sizes.chest}</span></div>
+          <div class="flex justify-between"><span class="text-muted">${t.measureShoulder}:</span><span>${item.sizes.shoulder}</span></div>
+          <div class="flex justify-between"><span class="text-muted">${t.measureSleeve}:</span><span>${item.sizes.sleeve}</span></div>
+          ${item.sizes.weight !== "—" ? `<div class="col-span-2 flex justify-between pt-1 hair-t mt-0.5"><span class="text-muted">${t.measureWeight}:</span><span class="text-signal">${item.sizes.weight}</span></div>` : ""}
+        </div>
+      `;
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.add("hidden");
+    }
+
+    function changePmQty(delta) {
+      pmQty = Math.max(1, pmQty + delta);
+      document.getElementById("pm-qty").textContent = pmQty;
+    }
+
+    function addPmToCart() {
+      if (!activeProductId) return;
+      addToCart(activeProductId, pmQty);
+      closeProductModal();
+      openCartDrawer();
+    }
+
+    function orderPmWhatsApp() {
+      if (!activeProductId) return;
+      const item = catalog.find(x => x.id === activeProductId);
+      if (!item) return;
+      addToCart(item.id, pmQty);
+      closeProductModal();
+      openCartDrawer();
+    }
+
+    function addToCart(id, qty) {
+      const item = catalog.find(x => x.id === id);
+      if (!item) return;
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty += qty;
+      else cart.push({ id: item.id, qty });
+      updateCartBadge();
+      renderCart();
+    }
+
+    function changeCartQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById("header-cart-count").textContent = cart.reduce((sum, x) => sum + x.qty, 0);
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById("cart-drawer").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-drawer").classList.add("hidden");
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cart-items-list");
+      if (!cart.length) {
+        listEl.innerHTML = `<p class="font-display text-xs uppercase tracking-widest text-muted py-8 text-center">BAG EMPTY</p>`;
+        document.getElementById("cart-subtotal").textContent = "0 ₸";
+        return;
+      }
+
+      let subtotal = 0;
+      listEl.innerHTML = cart.map((entry, idx) => {
+        const item = catalog.find(x => x.id === entry.id);
+        subtotal += item.price * entry.qty;
+        return `
+          <div class="hair-box bg-card p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-display text-base uppercase leading-tight truncate">${item.title[currentLang]}</p>
+              <p class="text-[11px] text-muted">${item.color} • Size ${item.sizes.size} • ${formatKzt(item.price)}</p>
+            </div>
+            <div class="flex hair-box bg-surface font-display text-xs shrink-0">
+              <button onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 hover:bg-signal hover:text-white">−</button>
+              <span class="w-6 flex items-center justify-center font-bold">${entry.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 hover:bg-signal hover:text-white">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-subtotal").textContent = formatKzt(subtotal);
+    }
+
+    function submitCartWhatsApp() {
+      const errEl = document.getElementById("co-error");
+      if (!cart.length) {
+        errEl.textContent = i18n[currentLang].errEmptyCart;
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const firstName = document.getElementById("co-firstname").value.trim();
+      const lastName = document.getElementById("co-lastname").value.trim();
+      const email = document.getElementById("co-email").value.trim();
+      const phone = document.getElementById("co-phone").value.trim();
+      const delivery = document.getElementById("co-delivery").value;
+      const targetPhone = document.getElementById("co-wa-phone")?.value || WHATSAPP_PHONE;
+
+      if (!lastName) {
+        errEl.textContent = i18n[currentLang].errLastName;
+        errEl.classList.remove("hidden");
+        document.getElementById("co-lastname").focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = i18n[currentLang].errEmail;
+        errEl.classList.remove("hidden");
+        document.getElementById("co-email").focus();
+        return;
+      }
+
+      errEl.classList.add("hidden");
+
+      const lines = cart.map((entry, idx) => {
+        const item = catalog.find(x => x.id === entry.id);
+        return `${idx + 1}. ${item.title[currentLang]} (${item.color}, размер ${item.sizes.size}, 100% хлопок, x${entry.qty}) — ${formatKzt(item.price * entry.qty)}`;
+      }).join("\n");
+
+      const total = formatKzt(cart.reduce((sum, entry) => {
+        const item = catalog.find(x => x.id === entry.id);
+        return sum + item.price * entry.qty;
+      }, 0));
+
+      const message =
+        `Здравствуйте, UNDR®! Заказ:\n${lines}\n\n` +
+        `Итого: ${total}\n` +
+        `Фамилия: ${lastName}\n` +
+        (firstName ? `Имя: ${firstName}\n` : "") +
+        `Почта: ${email}\n` +
+        `Телефон: ${phone || "-"}\n` +
+        `Доставка: ${delivery}`;
+
+      window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    }
+
+    const dropzone = document.getElementById("asset-dropzone");
+    dropzone.addEventListener("dragover", e => {
+      e.preventDefault();
+      dropzone.classList.add("border-signal");
+    });
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("border-signal");
+    });
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.classList.remove("border-signal");
+      if (e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleBulkPhotoUpload(e.dataTransfer.files);
+      }
+    });
+
+    document.getElementById("size-guide-modal").addEventListener("click", e => { if (e.target.id === "size-guide-modal") closeSizeGuideModal(); });
+    document.getElementById("asset-modal").addEventListener("click", e => { if (e.target.id === "asset-modal") closeAssetModal(); });
+    document.getElementById("product-modal").addEventListener("click", e => { if (e.target.id === "product-modal") closeProductModal(); });
+    document.getElementById("cart-drawer").addEventListener("click", e => { if (e.target.id === "cart-drawer") closeCartDrawer(); });
+    document.getElementById("nav-drawer").addEventListener("click", e => { if (e.target.id === "nav-drawer") toggleNavDrawer(); });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadOrigPhotos();
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          isAdminMode = true;
+          localStorage.setItem("undr_admin_mode", "1");
+        } else {
+          isAdminMode = localStorage.getItem("undr_admin_mode") === "1";
+        }
+      } catch (_) {}
+      let savedTheme = "light";
+      try {
+        const t = localStorage.getItem(THEME_STORAGE_KEY);
+        if (t === "dark" || t === "light") savedTheme = t;
+      } catch (_) {}
+      applyTheme(savedTheme);
+      setLanguage("ru");
+      updateAdminVisibility();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
