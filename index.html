@@ -124,6 +124,9 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--bg-page); }
     ::-webkit-scrollbar-thumb { background: #E50914; }
+    html:not(.is-admin) .admin-only {
+  display: none !important;
+}
   </style>
 </head>
 <body class="antialiased selection:bg-signal selection:text-white">
@@ -1477,6 +1480,38 @@
       updateAdminVisibility();
       updateCartBadge();
     });
+    (function () {
+  const KEY = 'undr_admin_key';
+  const SECRET = 'Saddokka1207'; 
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === SECRET) {
+    localStorage.setItem(KEY, '1');
+    // убираем параметр из адресной строки, чтобы не светить при скриншотах
+    params.delete('admin');
+    const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+    history.replaceState(null, '', cleanUrl);
+  }
+
+  function applyAdminState() {
+    const enabled = localStorage.getItem(KEY) === '1';
+    document.documentElement.classList.toggle('is-admin', enabled);
+  }
+
+  window.enableAdmin = function (code) {
+    if (code === SECRET) {
+      localStorage.setItem(KEY, '1');
+      applyAdminState();
+    }
+  };
+
+  window.disableAdmin = function () {
+    localStorage.removeItem(KEY);
+    applyAdminState();
+  };
+
+  applyAdminState();
+})();
   </script>
 </body>
 </html>
